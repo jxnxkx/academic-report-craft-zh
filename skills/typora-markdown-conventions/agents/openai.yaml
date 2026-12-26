@@ -1,4 +1,4 @@
 interface:
-  display_name: "Typora Markdown ¹æ·¶"
-  short_description: "Í³Ò»¹«Ê½¡¢±äÁ¿¡¢´úÂëÓëÖĞÎÄ±¨¸æµÄ Markdown ±ê¼Ç"
+  display_name: "Typora Markdown è§„èŒƒ"
+  short_description: "ç»Ÿä¸€å…¬å¼ã€å˜é‡ã€ä»£ç ä¸ä¸­æ–‡æŠ¥å‘Šçš„ Markdown æ ‡è®°"
   default_prompt: "Use $typora-markdown-conventions to format this Markdown report for consistent Typora and PDF rendering."

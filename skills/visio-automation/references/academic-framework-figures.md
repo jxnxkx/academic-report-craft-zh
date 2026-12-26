@@ -40,11 +40,12 @@ These rules come from one author's revisions of their 开题报告 (thesis-propo
 
 **Visual vocabulary.**
 - The style follows CLIP (Radford et al., 2021) Fig. 1: panels titled by what the step does, straight arrows, few words, fan-in or fan-out buses.
-- Small colour chips inside input boxes stand for class groups: blue for historical or seen classes, orange for new or unseen classes. A dashed orange "?" chip means unlabeled, class unknown.
+- Follow the project legend. Use separate visual cues for class membership, annotation status and data source.
 
 **Content discipline.**
-- Show the mechanism only. Leave out dimensions, step counts and hyperparameters such as τ and β.
-- Formulas: only the top-level objective (e.g. L = J + αR). Make the variables italic and set Greek letters in the Latin font; the Asian fallback font renders α badly and spaces it oddly.
+- Trace inputs and supervision before routing connections. See [figure semantics](figure-semantics.md) for shared modules, loss targets and training-only branches.
+- Include a dimension, threshold or other parameter only when the reader needs it to interpret the mechanism. Keep derivations and training settings in the text.
+- At a merge, check whether the diagram also suggests a different computation. Use the smallest label, operator or local formula that resolves it. For instance, two predictions pointing to a loss could imply consistency. If both are supervised separately, show each cross-entropy with its label and the sum. Other losses can stay compact. Make the variables italic and set Greek letters in the Latin font; the Asian fallback font renders α badly and spaces it oddly.
 - Figure terms must match the body text (Semantic estimator ↔ 语义估计网络), and abbreviations used in the figure must be defined in the text (e.g. AP).
 
 **Language in Chinese reports.**
@@ -54,17 +55,10 @@ These rules come from one author's revisions of their 开题报告 (thesis-propo
 
 ## Working with the user
 
-1. **The user places boxes; Claude straightens lines.** The user drags boxes by hand to get the compactness they want. Do not re-lay out what they placed unless asked.
-2. **Read before patching.** After the user saves, read the live geometry: left, right, bottom, top and centre for every box. Report each misalignment as a number (e.g. "column 3, stage 2 is 0.05 cm right of stage 1"). The user wants to see what was off before anything moves.
-3. **Straighten-only pass.** In one script:
-   - snap near-misses of 0.1 cm or less to the shared column edges and row centres;
-   - equalise box heights;
-   - re-glue every connector and re-place the line labels;
-   - export.
-   Leave alone anything the user said to keep (e.g. "第二列不要动"). Report every nudge.
-4. **Check the saved state.**
-   - Check `Document.Saved` before exporting. If it is false, ask the user to press Ctrl+S rather than saving their session for them.
-   - Confirm which variant they saved. Once, the saved file held a different variant from the one in their screenshot.
+1. **Preserve manual placement.** Keep hand-positioned boxes where they are unless the request includes changing the layout.
+2. **Read before patching.** Measure the requested shapes in the current document. Report a signed difference or a direction with units. See [alignment measurements](visual-alignment.md) and [style and endpoint checks](geometry-audit.md).
+3. **Respect the scope.** When asked to check, measure and report without moving shapes. For an edit, align only the requested shapes. A request to straighten a connector leaves box sizes and unrelated connections intact. Recheck the affected labels, endpoint targets and routing.
+4. **Check the saved state.** Distinguish the open document from the last saved version. If `Document.Saved` is false, label measurements as live. For an authorized edit, follow [incremental maintenance](incremental-maintenance.md) and respect the requested output path.
 5. **Show the result and continue.** Show the exported PNG, and crop dense regions to check labels against arrowheads. The user replies with screenshots plus short Chinese notes; expect several rounds.
 
 ## Techniques
@@ -86,7 +80,7 @@ $conn.CellsU('EndX').GlueToPos($partner, 0, 0.5)
 
 `ShapeRouteStyle = 5` (flowchart top-to-bottom) gives down–across–down routes.
 
-**Measure text before choosing widths.** Add a temporary user cell with `TEXTWIDTH(TheText)` or `TEXTHEIGHT(TheText,TxtWidth)`. TEXTHEIGHT includes the margins, so set label margins to 0 before comparing.
+**Measure text before choosing widths.** On a disposable copy, add a temporary user cell with `TEXTWIDTH(TheText)` or `TEXTHEIGHT(TheText,TxtWidth)`. TEXTHEIGHT includes the margins, so set label margins to 0 before comparing.
 
 **Chips inside boxes.** Chips are separate shapes, so move them with their box. To keep the box text above the chip strip, set `TxtHeight = Height-0.34 cm`, `TxtPinY = (Height+0.34 cm)/2` and `VerticalAlign = 1`.
 
@@ -105,7 +99,7 @@ These came from drawing thesis figures with this skill.
 
 - **Plain string paths.** Pass `[string]` paths to COM. A `Join-Path` result passed to `Documents.OpenEx` makes Visio hang forever with no dialog.
 - **Loading the helpers.** `visio_helpers.ps1` has no BOM. Load it with `. ([ScriptBlock]::Create([IO.File]::ReadAllText($path,[Text.Encoding]::UTF8)))`.
-- **Instances.** Prefer `New-InvisibleVisioApplication` with `AlertResponse = 7`, then `Close()` and `Quit()`. A visible instance left behind blocks later runs.
+- **Instances.** Keep user-facing work visible. Use an invisible instance only for isolated internal checks or an explicit headless request. Close only documents you opened for that task. Quit only a private instance you created after checking that it holds no user documents. Never quit a reused session.
 - **Subscripts.** Use `Characters.CharProps(4)` (visCharacterPos; 2 = subscript). A range that reaches the end of the text, or an empty range at the end, applies to the whole text. Set tail ranges only: `[start,end)` to 2, then `[start+len,end)` to 0, the second step only if `start+len < length`.
 - **Changing text.** `Characters.Text = …` throws. Replace the whole `Shape.Text`, then apply the subscripts again.
 - **Duplicating pages.** `Page.Duplicate()` inserts the copy right after the source and shifts the page indexes. In a loop, look pages up by `NameU`, never by index.

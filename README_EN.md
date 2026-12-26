@@ -14,10 +14,15 @@ The rules were distilled from real work: a sentence-by-sentence revision of a su
 | --- | --- |
 | [chinese-engineering-report-style](skills/chinese-engineering-report-style/SKILL.md) | What to write and how: paragraph tasks, consistent terms, boundaries between method and results, figure references, equation layout, italic/upright symbols, simplified GB/T 7714 references |
 | [typora-markdown-conventions](skills/typora-markdown-conventions/SKILL.md) | Markdown semantics for Typora and exported PDF (math vs. code markup), with an audit script |
+| [academic-figure-review](skills/academic-figure-review/SKILL.md) | Check diagrams for ambiguous computations, misleading examples, data fidelity and visual alignment. See [worked examples](skills/academic-figure-review/references/reading-tests.md). |
 | [word-office-automation](skills/word-office-automation/SKILL.md) | Driving Word from PowerShell: sentence-level replacement that keeps super/subscripts, converting Word equations and inline variables to MathType, line spacing, PDF checks, and re-typesetting program-generated figures in SimSun + Times New Roman |
-| [visio-automation](skills/visio-automation/SKILL.md) | Editable Visio diagrams through COM with native masters and glued connectors, plus a layout standard for academic framework figures |
+| [visio-automation](skills/visio-automation/SKILL.md) | Editable Visio diagrams through COM with native masters and glued connectors, plus a layout standard for academic framework figures and [read-only alignment measurements](skills/visio-automation/references/visual-alignment.md) |
 
-The first two are text-only and work anywhere. The last two need Windows and Microsoft Office (Word, MathType, Visio).
+The first three work across platforms. Figure review can start from screenshots, PDFs or a description. Editing live Word and Visio documents requires Windows and the corresponding desktop applications. MathType is only needed for MathType conversions.
+
+- [Check what the evidence supports](skills/chinese-engineering-report-style/references/argument-consistency.md) for each contribution, including citation placement in an outline.
+- [Check editable Word drafts](skills/word-office-automation/references/editable-drafts.md) for spacing and style changes after pressing Enter.
+- [Trace a diagram to its inputs](skills/visio-automation/references/figure-semantics.md) and [inspect a snapshot](skills/visio-automation/references/geometry-audit.md) for style differences and connector offsets.
 
 ## Install
 
@@ -29,6 +34,17 @@ Claude Code plugin:
 ```
 
 Or copy folders from `skills/` into `~/.claude/skills/` (Claude Code) or `~/.codex/skills/` (Codex). visio-automation keeps the upstream script path `$env:USERPROFILE\.codex\skills\visio-automation\scripts\…`; under Claude Code, replace `.codex\skills` with `.claude\skills`.
+
+## Script checks
+
+Run from the repository root in PowerShell with Python 3. The Markdown and snapshot tests work offline. The alignment test creates and closes a temporary drawing in desktop Visio.
+
+```powershell
+python -m unittest discover -s tests -p "test_*.py"
+& ./tests/test_figure_geometry.ps1
+# Windows with desktop Visio only
+& ./tests/visio-alignment.ps1
+```
 
 ## Credits and license
 

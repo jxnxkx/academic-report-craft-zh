@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研图审查"
+  short_description: "审查科研图的计算关系、示例区分力、数据依据和版面歧义"
+  default_prompt: "请用 $academic-figure-review 从读者角度检查这幅图，指出容易误读的位置、依据和最小修改建议。"

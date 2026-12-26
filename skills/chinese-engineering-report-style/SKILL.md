@@ -1,6 +1,6 @@
 ---
 name: chinese-engineering-report-style
-description: Draft, restructure, and polish Chinese engineering research and competition project reports in a style distilled from sentence-by-sentence revisions of a submitted competition report and later thesis-proposal (开题报告) work. Use for 项目报告、技术章节、研究背景、创新点、实验叙述、图表说明、术语统一、逐句润色 and report-based presentation scripts. A Chinese project and thesis writing style; not a generic marketing or English-journal template.
+description: Draft, restructure, and polish Chinese engineering research and competition project reports in a style distilled from sentence-by-sentence revisions of a submitted competition report and later thesis-proposal (开题报告) work. Use for 项目报告、技术章节、研究背景、创新点、问题与实验对应、引文依据核对、实验叙述、图表说明、术语统一、逐句润色 and report-based presentation scripts. A Chinese project and thesis writing style; not a generic marketing or English-journal template.
 ---
 
 # 中文工科项目报告写作风格
@@ -81,6 +81,7 @@ description: Draft, restructure, and polish Chinese engineering research and com
 | --- | --- |
 | 逐句润色、处理段间衔接、附件与数值范围、破折号统一 | [句段写法](references/sentence-and-paragraph.md) |
 | 大纲、背景、创新、技术实现、实验章节 | [章节叙事](references/chapter-design.md) |
+| 对照多项研究问题、方法和实验，核对贡献的依据或把文献落实到大纲 | [问题、方法和证据的对应关系](references/argument-consistency.md) |
 | 名称抽象、概念混淆、指标公式、公式拆分与编号、逐式释义、符号正斜体、参考文献格式、引用与结论 | [术语和证据](references/terminology-and-evidence.md) |
 | 已指定 MathType，处理单行斜线分式、自适应括号或转换后尺寸异常 | [MathType 公式排版](references/mathtype-formatting.md) |
 | 图表取舍、图题、引用图的写法、图中文字字体、结果分析、汇报口播 | [图表和汇报](references/figures-and-presentation.md) |
@@ -96,7 +97,7 @@ Word、PowerPoint与MathType的具体操作（COM脚本、公式转换、图中�
 1. 确定基线与本轮范围。已有信息足够时直接处理；不要让用户重新确认已经指定的内容。
 2. 找出这一处要完成的表达任务和必须保留的事实。较大重构可先列段落任务；普通润色直接形成替换稿。
 3. 对照上下文、图表和已确认术语改写。需要新增事实而材料不足时，指出具体缺口，不扩大为全项目审计。
-4. 检查对象是否同名、主谓关系是否明确、因果是否成立、结果是否支持结论，以及是否误动已冻结内容。
+4. 多项贡献并列时，逐项核对对照实验和指标。检查对象是否同名、主谓关系是否明确、因果是否成立、结果是否支持结论，以及是否误动已冻结内容。
 5. 给出可用文本或实际文件。必要时简述修改点；不把“建议这样写”的过程说明混入正式正文。
 
 ## 交付前的简短检查

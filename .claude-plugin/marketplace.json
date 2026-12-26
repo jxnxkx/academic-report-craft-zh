@@ -6,10 +6,10 @@
   "plugins": [
     {
       "name": "academic-report-craft-zh",
-      "description": "Writing style, Markdown conventions, Word/MathType automation and Visio figures for Chinese thesis proposals, theses and project reports.",
+      "description": "Chinese academic report writing and evidence checks, figure review, Typora Markdown, editable Word drafts, MathType conversion and Visio diagram audits.",
       "source": "./",
       "category": "productivity",
-      "tags": ["chinese", "academic-writing", "thesis", "word", "mathtype", "visio"]
+      "tags": ["chinese", "academic-writing", "figure-review", "thesis", "word", "mathtype", "visio"]
     }
   ]
 }

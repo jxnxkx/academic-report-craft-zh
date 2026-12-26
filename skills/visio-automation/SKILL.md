@@ -1,15 +1,17 @@
 ---
 name: visio-automation
 description: >-
-  Use when the user wants an AI agent to create, edit, convert, inspect, or repair editable Microsoft Visio diagrams with real Visio COM automation, including thesis, 开题报告 and paper figures (method frameworks, training pipelines, technical roadmaps) and tidying or straightening a figure the user has rearranged by hand.
+  Use when the user wants an AI agent to create, edit, convert, inspect, or repair editable Microsoft Visio diagrams through Visio COM or inspect a saved Visio shape snapshot, including thesis, 开题报告 and paper figures (method frameworks, training pipelines, technical roadmaps) and tidying or straightening a figure the user has rearranged by hand.
 metadata:
   upstream: "https://github.com/renzo1031/visio-automation-skill (MIT)"
-  local_revision: "2026-11-02"
+  local_revision: "2026-12-26"
 ---
 
 # Visio Automation
 
 Create and modify diagrams by controlling real Microsoft Visio through COM automation. The target artifact is an editable `.vsdx` using built-in Visio masters, native dynamic connectors, glued endpoints, and ShapeSheet settings that survive manual editing.
+
+For inspection alone, read the supplied drawing or snapshot and report findings. Skip rendering, saving, backups and changes to the open document. With a screenshot alone, limit measurements to image coordinates. Use the edit workflow only when asked to change the figure.
 
 ## Default Rules
 
@@ -34,11 +36,14 @@ Read only the files needed for the current request:
 | Render a planned graph, auto-layout, natural-language flow, arrow text flow, Mermaid, or draw.io | `references/graph-model-and-conversion.md` |
 | Recreate screenshot, whiteboard, PDF crop, or sketch | `references/image-reconstruction.md` |
 | Edit existing diagrams, add pages, preserve manual changes, resume a partial run | `references/incremental-maintenance.md` |
+| Measure rows, columns or gaps without changing the drawing | `references/visual-alignment.md` |
+| Compare fonts, colours, line weights, endpoint offsets and glue in a live or saved snapshot | [Snapshot checks](references/geometry-audit.md) |
+| Check which data, labels and branches to draw from a method description, formula or implementation | [Figure semantics](references/figure-semantics.md) |
 | Verify routing, glue, ShapeSheet cells, output files | `references/verification.md` |
 | Need Visio COM, VBA, or ShapeSheet API details | `references/official-docs.md` |
 | Thesis/paper framework figure, the user's figure style (grid, sizes, line weights, labels), straightening a hand-arranged figure, inserting into Word | `references/academic-framework-figures.md` |
 
-Always load the helper script instead of retyping COM boilerplate:
+For live Visio work, load the COM helpers from the installed skill directory. An existing JSON snapshot can be checked with the audit script alone.
 
 ```powershell
 . "$env:USERPROFILE\.codex\skills\visio-automation\scripts\visio_helpers.ps1"
@@ -63,7 +68,7 @@ For maintenance, snapshots, controlled PNG export, or endpoint checks, also load
 
 This adds `Get-VisioNativeSnapshot`, `Save-VisioDocumentBackup`, `Export-VisioPagePreview`, and `Get-VisioPageConnectorReport`; it does not replace the original renderer. The renderer accepts a single-page Graph Model. Multi-page updates use a task script as described in the maintenance reference.
 
-## Core Workflow
+## Creating or editing a diagram
 
 1. Establish whether this is a new diagram, an explicit rebuild, or an edit of the current native document; classify the diagram family.
 2. Read the relevant reference file from the table above.
