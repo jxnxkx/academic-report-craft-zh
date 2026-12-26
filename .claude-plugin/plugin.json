@@ -1,7 +1,7 @@
 {
   "name": "academic-report-craft-zh",
-  "version": "0.2.0",
-  "description": "Chinese academic report writing style, academic figure review, Typora Markdown conventions, Word/MathType automation and Visio framework figures for thesis proposals, theses and project reports.",
+  "version": "0.2.1",
+  "description": "Chinese academic report writing and evidence checks, figure review, Typora Markdown, editable Word drafts, MathType conversion and Visio diagram audits.",
   "skills": "./skills/",
   "author": { "name": "jxnxkx", "url": "https://github.com/jxnxkx" },
   "homepage": "https://github.com/jxnxkx/academic-report-craft-zh",

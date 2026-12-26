@@ -18,7 +18,13 @@
 | [word-office-automation](skills/word-office-automation/SKILL.md) | 用 PowerShell 驱动 Word：按句替换而保留上下标、Word 公式和行内变量转 MathType、行距、导出 PDF 逐页核对；把程序生成的图重排为宋体加 Times New Roman | “全文公式改成 MathType”“图里的字一看就是 AI 生成的，改掉” |
 | [visio-automation](skills/visio-automation/SKILL.md) | 用 Visio COM 画可编辑的 `.vsdx`：原生模具、粘连连接线；论文方法框架图的版式规范 | 开题报告的技术路线图、方法框架图 |
 
-前三个可跨平台使用。审图时可直接提供截图、PDF 或图形描述。后两个需要 Windows 和 Microsoft Office（Word、MathType、Visio）。
+前三个可跨平台使用。审图可以直接提供截图、PDF 或图形描述。操作 Word 和 Visio 文档需要 Windows 及对应的桌面应用，转换 MathType 公式时才需要 MathType。
+
+## 按问题查找
+
+- “这几个创新点分别做了什么实验？查到的文献该放在哪一句？”见[问题、方法和证据的对应关系](skills/chinese-engineering-report-style/references/argument-consistency.md)。
+- “我还要在这个文档里写，为什么一回车间距就变了？”见[手稿的续写与检查](skills/word-office-automation/references/editable-drafts.md)。
+- “这两条线分别画到哪里？”见[从方法到图中的连线](skills/visio-automation/references/figure-semantics.md)。要核对端点、字号和颜色，可用[快照检查](skills/visio-automation/references/geometry-audit.md)。
 
 ## 一些默认规则
 
@@ -26,7 +32,7 @@
 - 数值范围写“至”，表格外不用破折号连接概念。
 - 引出独立公式的句子以冒号结束；两行公式尽量拆开，递进关系的两式之间用“其中”说明推导。
 - 变量斜体；数字、单位、缩写、说明性下标正体；拉丁和希腊字母用 Times New Roman。
-- 正文含行内公式、模板以可读性为主时，用 20 磅固定行距，避免行距忽大忽小。
+- 续写手稿沿用现有格式。含行内公式的排版稿若模板允许，可用 20 磅固定行距，需检查上下标有无截断。
 - 程序画的图交付前改为宋体加 Times New Roman、小五号，数据不动。
 - 探索性的工程细节（文件名、排障过程）不进正文。
 
@@ -55,6 +61,17 @@ visio-automation 的说明里，脚本路径沿用上游写法 `$env:USERPROFILE
 - word-office-automation：Windows PowerShell 5.1、Microsoft Word、MathType（转换公式时）、Python 3.11 以上（`matplotlib`、`numpy`、`Pillow`）、poppler（核对 PDF 时）。
 - visio-automation：Microsoft Visio（桌面版）。
 - typora-markdown-conventions 的检查脚本：Python 3。
+
+## 检查脚本
+
+在仓库根目录用 PowerShell 运行。前两条分别检查 Markdown 围栏和 Visio 快照，均可离线运行。最后一条在 Windows 桌面版 Visio 中新建临时图，验证对齐与间距。
+
+```powershell
+python -m unittest discover -s tests -p "test_*.py"
+& ./tests/test_figure_geometry.ps1
+# 仅在已安装桌面版 Visio 的 Windows 上运行
+& ./tests/visio-alignment.ps1
+```
 
 ## 致谢与许可
 
