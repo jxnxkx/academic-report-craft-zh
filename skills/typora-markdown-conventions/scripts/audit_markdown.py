@@ -15,7 +15,6 @@ FENCE = re.compile(r"^\s*(```+|~~~+)(.*)$")
 
 def audit(path: Path) -> int:
     text = path.read_text(encoding="utf-8")
-    in_fence = False
     fence_marker = ""
     findings = 0
     display_math_open = False
@@ -24,18 +23,16 @@ def audit(path: Path) -> int:
         fence_match = FENCE.match(line)
         if fence_match:
             marker, suffix = fence_match.groups()
-            if not in_fence:
-                in_fence = True
-                fence_marker = marker[0]
+            if not fence_marker:
+                fence_marker = marker
                 if not suffix.strip():
                     print(f"{path}:{number}: fenced code block has no language")
                     findings += 1
-            elif marker[0] == fence_marker:
-                in_fence = False
+            elif marker.startswith(fence_marker) and not suffix.strip():
                 fence_marker = ""
             continue
 
-        if in_fence:
+        if fence_marker:
             continue
 
         if line.strip() == "$$":
@@ -61,7 +58,7 @@ def audit(path: Path) -> int:
             )
             findings += 1
 
-    if in_fence:
+    if fence_marker:
         print(f"{path}: unclosed fenced code block")
         findings += 1
     if display_math_open:

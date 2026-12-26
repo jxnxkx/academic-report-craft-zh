@@ -50,13 +50,14 @@ Keep Chinese punctuation outside math delimiters. Use braces for multi-character
 
 ## Format code
 
-Use backticks only for literal machine-facing text:
+Use backticks for literal identifiers even when the same name appears as a mathematical variable in the sentence.
 
 ```markdown
+系统将第 $t$ 轮的历史状态 $H_t$ 写入 JSON 字段 `H_t`。
 系统从 `config.yaml` 读取 `risk_threshold`，随后调用 `update_state()`。
 ```
 
-Use fenced blocks for executable code or structured data, and always specify the language:
+Use fenced blocks for executable code or structured data and specify the language. When showing a fenced block inside a Markdown example, use a longer outer fence.
 
 ````markdown
 ```json
