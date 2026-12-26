@@ -19,7 +19,7 @@ description: 在本机用 PowerShell 驱动 Word（COM）修改 .doc/.docx：填
 | --- | --- |
 | 打开、另存、导出 PDF；按句替换正文；表格填写；行距与段落格式；核对版面 | [Word 基础](references/word-com-basics.md) |
 | Word 公式或行内变量转 MathType；公式段落整理；图题中的公式 | [MathType 转换](references/mathtype-conversion.md) |
-| 报告里程序生成的图要改成宋体加 Times New Roman；只有位图时重画 | [图中文字重排](references/figure-text-redraw.md) |
+| 报告里程序生成的图要改成宋体加 Times New Roman；只有位图时保护数据区域 | [图中文字重排](references/figure-text-redraw.md) |
 
 MathType 公式本身的版式取舍（斜线分式、自适应括号）见 `chinese-engineering-report-style` 的 `references/mathtype-formatting.md`。Visio 图见 `visio-automation`。
 

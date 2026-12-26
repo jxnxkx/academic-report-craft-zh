@@ -14,10 +14,11 @@
 | --- | --- | --- |
 | [chinese-engineering-report-style](skills/chinese-engineering-report-style/SKILL.md) | 写什么、怎么写：段落任务、术语统一、方法与实验的叙述边界、图表引用、公式排法、符号正斜体、GB/T 7714 简化著录 | “按这个风格逐句润色第三节”“把实验描述改得像人话” |
 | [typora-markdown-conventions](skills/typora-markdown-conventions/SKILL.md) | Markdown 在 Typora 和导出的 PDF 中的写法：数学用 `$…$`，代码标识用反引号，附检查脚本 | 写给导师看、要打印的讨论稿 |
+| [academic-figure-review](skills/academic-figure-review/SKILL.md) | 审查科研图的计算关系、示例、图文证据和对齐 | “两路输入会被误读吗？”“这几个例子足以说明筛选机制吗？” |
 | [word-office-automation](skills/word-office-automation/SKILL.md) | 用 PowerShell 驱动 Word：按句替换而保留上下标、Word 公式和行内变量转 MathType、行距、导出 PDF 逐页核对；把程序生成的图重排为宋体加 Times New Roman | “全文公式改成 MathType”“图里的字一看就是 AI 生成的，改掉” |
 | [visio-automation](skills/visio-automation/SKILL.md) | 用 Visio COM 画可编辑的 `.vsdx`：原生模具、粘连连接线；论文方法框架图的版式规范 | 开题报告的技术路线图、方法框架图 |
 
-前两个只依赖文字说明，任何平台都能用。后两个需要 Windows 和 Microsoft Office（Word、MathType、Visio）。
+前三个可跨平台使用。审图时可直接提供截图、PDF 或图形描述。后两个需要 Windows 和 Microsoft Office（Word、MathType、Visio）。
 
 ## 一些默认规则
 
@@ -30,6 +31,8 @@
 - 探索性的工程细节（文件名、排障过程）不进正文。
 
 前后对照的例子见 [examples/before-after.md](examples/before-after.md)。
+
+审图示例见[汇合歧义与筛选反例](skills/academic-figure-review/references/reading-tests.md)。只想量 Visio 中几组框的中心和净空时，见[只读测量](skills/visio-automation/references/visual-alignment.md)。
 
 ## 安装
 

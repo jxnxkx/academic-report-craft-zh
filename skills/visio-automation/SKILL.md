@@ -4,7 +4,7 @@ description: >-
   Use when the user wants an AI agent to create, edit, convert, inspect, or repair editable Microsoft Visio diagrams with real Visio COM automation, including thesis, 开题报告 and paper figures (method frameworks, training pipelines, technical roadmaps) and tidying or straightening a figure the user has rearranged by hand.
 metadata:
   upstream: "https://github.com/renzo1031/visio-automation-skill (MIT)"
-  local_revision: "2026-11-02"
+  local_revision: "2026-12-26"
 ---
 
 # Visio Automation
@@ -34,6 +34,7 @@ Read only the files needed for the current request:
 | Render a planned graph, auto-layout, natural-language flow, arrow text flow, Mermaid, or draw.io | `references/graph-model-and-conversion.md` |
 | Recreate screenshot, whiteboard, PDF crop, or sketch | `references/image-reconstruction.md` |
 | Edit existing diagrams, add pages, preserve manual changes, resume a partial run | `references/incremental-maintenance.md` |
+| Measure rows, columns or gaps without changing the drawing | `references/visual-alignment.md` |
 | Verify routing, glue, ShapeSheet cells, output files | `references/verification.md` |
 | Need Visio COM, VBA, or ShapeSheet API details | `references/official-docs.md` |
 | Thesis/paper framework figure, the user's figure style (grid, sizes, line weights, labels), straightening a hand-arranged figure, inserting into Word | `references/academic-framework-figures.md` |

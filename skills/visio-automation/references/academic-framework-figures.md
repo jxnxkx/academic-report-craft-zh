@@ -43,8 +43,8 @@ These rules come from one author's revisions of their 开题报告 (thesis-propo
 - Small colour chips inside input boxes stand for class groups: blue for historical or seen classes, orange for new or unseen classes. A dashed orange "?" chip means unlabeled, class unknown.
 
 **Content discipline.**
-- Show the mechanism only. Leave out dimensions, step counts and hyperparameters such as τ and β.
-- Formulas: only the top-level objective (e.g. L = J + αR). Make the variables italic and set Greek letters in the Latin font; the Asian fallback font renders α badly and spaces it oddly.
+- Include a dimension, threshold or other parameter only when the reader needs it to interpret the mechanism. Keep derivations and training settings in the text.
+- At a merge, check whether the diagram also suggests a different computation. Use the smallest label, operator or local formula that resolves it. For instance, two predictions pointing to a loss could imply consistency. If both are supervised separately, show each cross-entropy with its label and the sum. Other losses can stay compact. Make the variables italic and set Greek letters in the Latin font; the Asian fallback font renders α badly and spaces it oddly.
 - Figure terms must match the body text (Semantic estimator ↔ 语义估计网络), and abbreviations used in the figure must be defined in the text (e.g. AP).
 
 **Language in Chinese reports.**
@@ -56,8 +56,8 @@ These rules come from one author's revisions of their 开题报告 (thesis-propo
 
 1. **The user places boxes; Claude straightens lines.** The user drags boxes by hand to get the compactness they want. Do not re-lay out what they placed unless asked.
 2. **Read before patching.** After the user saves, read the live geometry: left, right, bottom, top and centre for every box. Report each misalignment as a number (e.g. "column 3, stage 2 is 0.05 cm right of stage 1"). The user wants to see what was off before anything moves.
-3. **Straighten-only pass.** In one script:
-   - snap near-misses of 0.1 cm or less to the shared column edges and row centres;
+3. **Straighten-only pass.** Only for an explicit layout edit. When asked to check, measure and report without moving shapes. Compare the intended peers, respect optical offsets and use the final render. See [alignment measurements](visual-alignment.md). For an edit, limit the following actions to the requested group:
+   - align confirmed near-misses to the intended edges or row centres;
    - equalise box heights;
    - re-glue every connector and re-place the line labels;
    - export.
