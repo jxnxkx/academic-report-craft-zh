@@ -69,3 +69,15 @@
 改前：matplotlib 默认的 DejaVu Sans、思源黑体，轴标题“位移 (mm)”。
 
 改后：宋体加 Times New Roman，小五号；轴标题“位移（mm）”，变量写成斜体，数据和版面位置不变。做法见 `word-office-automation` 的 `figure-text-redraw.md`。
+
+## 7. 软件说明书
+
+改前：
+
+> 程序通过调用 `split_frames()` 函数实现数据分帧功能。程序将帧长设置为 60。程序将分帧结果写入数据库。
+
+改后：
+
+> 长记录先切成固定长度的数据帧，再写入数据库，由 `split_frames()` 完成。帧长见表 3。
+
+先说做什么，再给函数名；同一个主语不必每句重复；具体数值集中放在一张表里。规则见 `software-copyright-docs` 的 `manual-writing.md`。
