@@ -6,10 +6,10 @@
   "plugins": [
     {
       "name": "academic-report-craft-zh",
-      "description": "Chinese academic report writing and evidence checks, figure review, Typora Markdown, editable Word drafts, MathType conversion and Visio diagram audits.",
+      "description": "Chinese academic report writing and evidence checks, software copyright manuals, figure review, Typora Markdown, editable Word drafts, MathType conversion and Visio diagram audits.",
       "source": "./",
       "category": "productivity",
-      "tags": ["chinese", "academic-writing", "figure-review", "thesis", "word", "mathtype", "visio"]
+      "tags": ["chinese", "academic-writing", "figure-review", "thesis", "word", "mathtype", "visio", "software-copyright"]
     }
   ]
 }

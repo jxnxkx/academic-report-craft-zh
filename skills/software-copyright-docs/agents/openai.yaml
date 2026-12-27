@@ -1,0 +1,4 @@
+interface:
+  display_name: "软著说明书与登记材料"
+  short_description: "撰写和核对软著说明书、源程序材料与申请表内容"
+  default_prompt: "使用 $software-copyright-docs，对照源码和界面修改这份软件说明书，写得直白易懂，并检查图表编号和页面空白。"
