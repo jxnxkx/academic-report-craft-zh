@@ -17,7 +17,7 @@
 | [typora-markdown-conventions](skills/typora-markdown-conventions/SKILL.md) | Markdown 在 Typora 和导出的 PDF 中的写法：数学用 `$…$`，代码标识用反引号，附检查脚本 | 写给导师看、要打印的讨论稿 |
 | [academic-figure-review](skills/academic-figure-review/SKILL.md) | 审查科研图的计算关系、示例、图文证据和对齐 | “两路输入会被误读吗？”“这几个例子足以说明筛选机制吗？” |
 | [word-office-automation](skills/word-office-automation/SKILL.md) | 用 PowerShell 驱动 Word：按句替换而保留上下标、Word 公式和行内变量转 MathType、行距、导出 PDF 逐页核对；把程序生成的图重排为宋体加 Times New Roman | “全文公式改成 MathType”“图里的字一看就是 AI 生成的，改掉” |
-| [visio-automation](skills/visio-automation/SKILL.md) | 用 Visio COM 画可编辑的 `.vsdx`：原生模具、粘连连接线；论文方法框架图的版式规范 | 开题报告的技术路线图、方法框架图 |
+| [visio-automation](skills/visio-automation/SKILL.md) | 用 Visio COM 画图、改图和核对，成品是可编辑的 `.vsdx`。**画新图**：流程图、技术路线图和论文方法框架图，也可以由 Mermaid、draw.io 或截图重建。**改旧图**：先备份，只改指定的地方，保留手调过的位置。**核对**：连线是否符合方法和公式，同类图形的对齐、间距、字体和线宽是否一致 | “把我手调过的图理直，别重画”“这条线该从哪个分支引出？”“这一排框的间距一样吗？” |
 
 前四个可跨平台使用。审图可以直接提供截图、PDF 或图形描述。操作 Word 和 Visio 文档需要 Windows 及对应的桌面应用，转换 MathType 公式时才需要 MathType。
 
@@ -27,6 +27,7 @@
 - “我还要在这个文档里写，为什么一回车间距就变了？”见[手稿的续写与检查](skills/word-office-automation/references/editable-drafts.md)。
 - “这两条线分别画到哪里？”见[从方法到图中的连线](skills/visio-automation/references/figure-semantics.md)。要核对端点、字号和颜色，可用[快照检查](skills/visio-automation/references/geometry-audit.md)。
 
+- “图是我手工调过的，怎么只改几处？”见[在现有图上修改](skills/visio-automation/references/incremental-maintenance.md)。画新的方法框架图时，见[论文框架图的版式](skills/visio-automation/references/academic-framework-figures.md)。
 - “软著要交哪些材料？申请表每一栏写多少字？”见[登记材料与填报](skills/software-copyright-docs/references/filing.md)。
 - “说明书的定义里堆了一串参数，怎么改？”见[说明书写法](skills/software-copyright-docs/references/manual-writing.md)。
 
@@ -63,7 +64,7 @@ visio-automation 的说明里，脚本路径沿用上游写法 `$env:USERPROFILE
 ## 使用前提
 
 - word-office-automation：Windows PowerShell 5.1、Microsoft Word、MathType（转换公式时）、Python 3.11 以上（`matplotlib`、`numpy`、`Pillow`）、poppler（核对 PDF 时）。
-- visio-automation：Microsoft Visio（桌面版）。
+- visio-automation：Microsoft Visio（桌面版）。核对已保存的快照时只需要 PowerShell。
 - typora-markdown-conventions 的检查脚本：Python 3。
 - software-copyright-docs 的检查脚本：Python 3.9 以上，检查 PDF 时需要 PyMuPDF。
 

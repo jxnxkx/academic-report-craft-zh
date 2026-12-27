@@ -17,12 +17,13 @@ The rules were distilled from real work: a sentence-by-sentence revision of a su
 | [typora-markdown-conventions](skills/typora-markdown-conventions/SKILL.md) | Markdown semantics for Typora and exported PDF (math vs. code markup), with an audit script |
 | [academic-figure-review](skills/academic-figure-review/SKILL.md) | Check diagrams for ambiguous computations, misleading examples, data fidelity and visual alignment. See [worked examples](skills/academic-figure-review/references/reading-tests.md). |
 | [word-office-automation](skills/word-office-automation/SKILL.md) | Driving Word from PowerShell: sentence-level replacement that keeps super/subscripts, converting Word equations and inline variables to MathType, line spacing, PDF checks, and re-typesetting program-generated figures in SimSun + Times New Roman |
-| [visio-automation](skills/visio-automation/SKILL.md) | Editable Visio diagrams through COM with native masters and glued connectors, plus a layout standard for academic framework figures and [read-only alignment measurements](skills/visio-automation/references/visual-alignment.md) |
+| [visio-automation](skills/visio-automation/SKILL.md) | Draw, edit and check editable Visio diagrams through COM. **Draw** flowcharts, roadmaps and method figures, or rebuild them from Mermaid, draw.io or a screenshot. **Edit** an existing drawing with a backup, changing only what was asked and keeping manual placement. **Check** connections against the method, and [alignment and gaps](skills/visio-automation/references/visual-alignment.md), fonts and line weights without changing the file |
 
 The first four work across platforms. Figure review can start from screenshots, PDFs or a description. Editing live Word and Visio documents requires Windows and the corresponding desktop applications. MathType is only needed for MathType conversions.
 
 - [Check what the evidence supports](skills/chinese-engineering-report-style/references/argument-consistency.md) for each contribution, including citation placement in an outline.
 - [Check editable Word drafts](skills/word-office-automation/references/editable-drafts.md) for spacing and style changes after pressing Enter.
+- [Edit an existing drawing](skills/visio-automation/references/incremental-maintenance.md) without losing manual changes, or start from the [layout standard for method figures](skills/visio-automation/references/academic-framework-figures.md).
 - [Trace a diagram to its inputs](skills/visio-automation/references/figure-semantics.md) and [inspect a snapshot](skills/visio-automation/references/geometry-audit.md) for style differences and connector offsets.
 
 - [Prepare a registration](skills/software-copyright-docs/references/filing.md): required files, form fields, steps and deadlines, with dated sources.
